@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ليالي رمضان | Omar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--gold:#d8b45b;--gold2:#f5dc91;--bg:#090909;--panel:#15130f;--muted:#b7ad98;--line:rgba(216,180,91,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30240e 0,#100e0a 36%,#080808 75%);color:#f8f2e5;font-family:'Cairo',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#e8c66d 1px,transparent 1px);background-size:45px 45px;z-index:-1}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:900;color:var(--gold2);white-space:nowrap}.brand span{color:white}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}nav button,.menu-btn{border:1px solid transparent;background:transparent;color:#e9dfc9;padding:8px 11px;border-radius:20px;font:600 13px 'Cairo';cursor:pointer}nav button:hover,nav button.active{border-color:var(--gold);color:var(--gold2);background:#d8b45b12}
+.menu-btn{display:none;border:1px solid var(--line)}
+main{max-width:1100px;margin:auto;padding:28px 18px 60px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:45px 20px 34px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,#20190cdd,#0c0b09ee);box-shadow:0 18px 55px #0008}
+.hero:before,.hero:after{content:"🏮";position:absolute;top:10px;font-size:65px;filter:drop-shadow(0 0 13px #d8a83b);animation:sway 3s ease-in-out infinite alternate}.hero:before{right:6%}.hero:after{left:6%;animation-delay:.7s}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.kicker{color:var(--gold);letter-spacing:2px;font-size:13px}.hero h1{font-size:clamp(32px,6vw,58px);margin:8px 0;color:var(--gold2);text-shadow:0 0 24px #d8b45b55}.hero p{color:var(--muted);margin:5px 0 18px}
+.city-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.city-row input{max-width:180px}
+input,select{background:#0c0b09;color:#f6e8c5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 14px 'Cairo';outline:none}input:focus,select:focus{border-color:var(--gold)}
+.btn{background:linear-gradient(135deg,#f1d88f,#b88c34);color:#171107;border:0;border-radius:12px;padding:10px 17px;font:800 14px 'Cairo';cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#211b10;color:var(--gold2);border:1px solid var(--line)}
+.section{display:none;animation:fade .3s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.section-title{text-align:center;color:var(--gold2);font-size:27px;margin:30px 0 18px}.sub{text-align:center;color:var(--muted);font-size:13px;margin-top:-12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile,.card{background:linear-gradient(145deg,#1b1811,#100f0d);border:1px solid var(--line);border-radius:18px;padding:17px;text-align:center}.tile .symbol{font-size:25px}.tile h3{margin:5px 0;color:var(--muted);font-size:14px}.tile strong{font-size:23px;color:var(--gold2);direction:ltr;display:block}.iftar{border:1px solid #eac96b;box-shadow:0 0 25px #d8b45b25;background:linear-gradient(145deg,#3a2a0d,#171006)}.iftar strong{font-size:30px;color:#ffe49b}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.info{padding:16px;border-radius:16px;background:#15120c;border:1px solid var(--line);text-align:center}.info b{color:var(--gold2);font-size:20px}
+.dua-box{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#17130b;text-align:center}.dua-box h3{color:var(--gold);margin:0 0 10px}.dua-box p{font-size:18px;line-height:2;margin:0}
+.toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:13px}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--line)}th{color:var(--gold2);background:#211a0d;position:sticky;top:0}td{color:#e8dfcf}tr.today{background:#d8b45b20}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#100f0d}
+.counter-wrap{text-align:center;padding:26px 15px}.counter{width:min(270px,75vw);height:min(270px,75vw);border-radius:50%;margin:20px auto;display:grid;place-items:center;background:radial-gradient(circle,#29200e,#100d08 70%);border:7px solid #9b762e;box-shadow:0 0 0 8px #d8b45b18,0 0 35px #d8b45b35;cursor:pointer;user-select:none}.counter strong{font-size:58px;color:var(--gold2);direction:ltr}.counter small{display:block;color:var(--muted);font-size:13px}
+.quran-layout{display:grid;grid-template-columns:250px 1fr;gap:15px}.surah-list{max-height:530px;overflow:auto;display:flex;flex-direction:column;gap:6px}.surah-list button{text-align:right;background:#17140e;color:#e9dfc9;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 13px 'Cairo';cursor:pointer}.surah-list button.active{background:#4a3714;color:#ffe49b}.quran-content{min-height:300px}.quran-content h3{color:var(--gold2);text-align:center}.ayah{font-size:21px;line-height:2.3;text-align:center;padding:10px;border-bottom:1px solid #d8b45b18}.ayah small{color:var(--gold);font-size:12px}
+.dua-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dua-card{text-align:right}.dua-card h3{color:var(--gold2);margin:0 0 7px}.dua-card p{line-height:2;color:#e9dfd2;margin:0}
+.last-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.night{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(145deg,#20190c,#100f0d)}.night h3{color:var(--gold2);margin:0}.night p{color:var(--muted);line-height:1.9;margin-bottom:0}
+.notice{color:#b9ad96;font-size:12px;text-align:center;line-height:1.8;margin:18px 0}
+footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:var(--gold2);font-weight:800;letter-spacing:1px}footer span{color:#fff}
+.loading{color:var(--muted);text-align:center;padding:22px}
+
+.lantern-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.22}
+.lantern-bg span{position:absolute;top:-8px;font-size:clamp(38px,5vw,68px);filter:drop-shadow(0 0 14px #e8bd55);animation:sway 4s ease-in-out infinite alternate}
+.lantern-bg span:nth-child(1){left:5%}.lantern-bg span:nth-child(2){left:27%;top:28px;animation-delay:.8s}.lantern-bg span:nth-child(3){right:7%}.lantern-bg span:nth-child(4){right:28%;top:24px;animation-delay:1.2s}.lantern-bg span:nth-child(5){left:50%;top:12px;animation-delay:.4s}
+body>header,body>main,body>footer{position:relative;z-index:1}
+.lock-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,#211807f5,#050505 75%);overflow:auto}
+.lock-card{width:min(620px,100%);text-align:center;padding:clamp(24px,5vw,46px) 22px;border:1px solid #d8b45b77;border-radius:28px;background:linear-gradient(145deg,#1b160cF2,#080808f5);box-shadow:0 0 70px #d8b45b22;position:relative}
+.lock-card:before,.lock-card:after{content:'🏮';position:absolute;top:12px;font-size:44px;filter:drop-shadow(0 0 12px #e8bd55);animation:sway 3s ease-in-out infinite alternate}.lock-card:before{left:15px}.lock-card:after{right:15px;animation-delay:.6s}
+.lock-moon{font-size:70px;color:#f5dc91;text-shadow:0 0 25px #e6bf5b;margin-bottom:0}.lock-kicker{color:#d8b45b;letter-spacing:3px;font-size:13px}.lock-card h1{font-size:clamp(36px,8vw,58px);color:#f5dc91;margin:5px 0;text-shadow:0 0 24px #d8b45b66}.lock-card p{color:#c9bea8;margin:0 0 22px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0 25px}.countdown div{background:#0c0a06;border:1px solid #d8b45b55;border-radius:15px;padding:14px 5px}.countdown strong{display:block;color:#ffe49b;font-size:clamp(27px,6vw,42px);font-variant-numeric:tabular-nums}.countdown small{color:#b7ad98;font-family:'Cairo';font-size:12px}.lock-card label{display:block;color:#f5dc91;margin-bottom:9px;font-weight:700}.governorate-select{width:min(360px,100%);text-align:center;font-family:'Cairo';font-size:15px}.lock-note{font-size:12px;color:#a99d86;line-height:1.9;margin:18px auto 8px;max-width:440px}.lock-credit{color:#d8b45b;font-weight:800;margin-top:16px}
+@media(max-width:480px){.countdown{gap:5px}.countdown div{padding:10px 2px}.lock-card:before,.lock-card:after{font-size:32px}}
+
+@media(max-width:760px){.nav{flex-wrap:wrap}.menu-btn{display:block}nav{display:none;width:100%;padding-bottom:8px}nav.open{display:flex}nav button{font-size:12px;padding:7px 9px}.grid{grid-template-columns:repeat(2,1fr)}.quran-layout{grid-template-columns:1fr}.surah-list{max-height:190px;display:grid;grid-template-columns:repeat(3,1fr)}.dua-list,.last-grid{grid-template-columns:1fr}.hero{padding-top:55px}.hero:before,.hero:after{font-size:43px}.info-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="lantern-bg" aria-hidden="true"><span>🏮</span><span>🏮</span><span>🏮</span><span>🏮</span><span>🏮</span></div>
+<div id="ramadanLock" class="lock-screen">
+  <div class="lock-card">
+    <div class="lock-moon">☾</div>
+    <div class="lock-kicker">قريبًا بإذن الله</div>
+    <h1>ليالي رمضان</h1>
+    <p>نستعد معًا لاستقبال شهر الخير والبركة</p>
+    <div class="countdown" dir="ltr">
+      <div><strong id="cdDays">00</strong><small>يوم</small></div>
+      <div><strong id="cdHours">00</strong><small>ساعة</small></div>
+      <div><strong id="cdMinutes">00</strong><small>دقيقة</small></div>
+      <div><strong id="cdSeconds">00</strong><small>ثانية</small></div>
+    </div>
+    <label for="cityChoice">اختار محافظتك لتجهيز المواقيت</label>
+    <select id="cityChoice" class="governorate-select">
+      <option value="Cairo">القاهرة</option><option value="Giza">الجيزة</option><option value="Alexandria">الإسكندرية</option><option value="Beheira">البحيرة</option><option value="Qalyubia">القليوبية</option><option value="Sharqia">الشرقية</option><option value="Dakahlia">الدقهلية</option><option value="Gharbia">الغربية</option><option value="Monufia">المنوفية</option><option value="Kafr El Sheikh">كفر الشيخ</option><option value="Damietta">دمياط</option><option value="Port Said">بورسعيد</option><option value="Ismailia">الإسماعيلية</option><option value="Suez">السويس</option><option value="North Sinai">شمال سيناء</option><option value="South Sinai">جنوب سيناء</option><option value="Faiyum">الفيوم</option><option value="Beni Suef">بني سويف</option><option value="Minya">المنيا</option><option value="Assiut">أسيوط</option><option value="Sohag">سوهاج</option><option value="Qena">قنا</option><option value="Luxor">الأقصر</option><option value="Aswan">أسوان</option><option value="Red Sea">البحر الأحمر</option><option value="New Valley">الوادي الجديد</option><option value="Matrouh">مطروح</option>
+    </select>
+    <div class="lock-note">سيتم فتح الموقع تلقائيًا مع بداية رمضان حسب التاريخ التقديري، وقد يتغير الموعد وفق الرؤية الشرعية.</div>
+    <div class="lock-credit">Omar / 01215269762</div>
+  </div>
+</div>
+<header><div class="nav">
+<div class="brand">🌙 ليالي <span>رمضان</span></div>
+<button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">☰ القائمة</button>
+<nav id="nav">
+<button class="active" data-page="home">الرئيسية</button><button data-page="calendar">الإمساكية</button><button data-page="quran">القرآن الكريم</button><button data-page="tasbeeh">السبحة</button><button data-page="duas">الأدعية</button><button data-page="last10">العشر الأواخر</button>
+</nav></div></header>
+<main>
+<section id="home" class="section active">
+<div class="hero">
+<div class="kicker">شَهْرُ الرَّحْمَةِ وَالْمَغْفِرَةِ</div><h1>رمضان كريم</h1><p>اللهم بلّغنا رمضان وأعنّا فيه على الصيام والقيام</p>
+<div class="city-row"><select id="city" aria-label="المحافظة" onchange="loadCalendar()"><option value="Cairo">القاهرة</option><option value="Giza">الجيزة</option><option value="Alexandria">الإسكندرية</option><option value="Beheira">البحيرة</option><option value="Qalyubia">القليوبية</option><option value="Sharqia">الشرقية</option><option value="Dakahlia">الدقهلية</option><option value="Gharbia">الغربية</option><option value="Monufia">المنوفية</option><option value="Kafr El Sheikh">كفر الشيخ</option><option value="Damietta">دمياط</option><option value="Port Said">بورسعيد</option><option value="Ismailia">الإسماعيلية</option><option value="Suez">السويس</option><option value="North Sinai">شمال سيناء</option><option value="South Sinai">جنوب سيناء</option><option value="Faiyum">الفيوم</option><option value="Beni Suef">بني سويف</option><option value="Minya">المنيا</option><option value="Assiut">أسيوط</option><option value="Sohag">سوهاج</option><option value="Qena">قنا</option><option value="Luxor">الأقصر</option><option value="Aswan">أسوان</option><option value="Red Sea">البحر الأحمر</option><option value="New Valley">الوادي الجديد</option><option value="Matrouh">مطروح</option></select><input id="country" type="hidden" value="Egypt"><button class="btn" onclick="loadCalendar()">تحديث المواقيت</button></div>
+<div id="loadStatus" class="notice">يتم تحميل مواقيت رمضان حسب المدينة المختارة…</div>
+</div>
+<h2 class="section-title">🕌 مواقيت الصلاة</h2>
+<div class="grid">
+<div class="tile"><div class="symbol">🌄</div><h3>الفجر</h3><strong id="fajr">--:--</strong></div>
+<div class="tile"><div class="symbol">☀️</div><h3>الشروق</h3><strong id="sunrise">--:--</strong></div>
+<div class="tile"><div class="symbol">🌤️</div><h3>الظهر</h3><strong id="dhuhr">--:--</strong></div>
+<div class="tile"><div class="symbol">🌇</div><h3>العصر</h3><strong id="asr">--:--</strong></div>
+<div class="tile iftar"><div class="symbol">🌙</div><h3>موعد الإفطار (المغرب)</h3><strong id="maghrib">--:--</strong></div>
+<div class="tile"><div class="symbol">✨</div><h3>العشاء</h3><strong id="isha">--:--</strong></div>
+</div>
+<div class="info-row"><div class="info">🌅 وقت الإمساك<br><b id="imsak">--:--</b></div><div class="info">🕌 التراويح<br><b id="taraweeh">بعد العشاء بنحو 30 دقيقة</b></div></div>
+<div class="dua-box"><h3>دعاء اليوم</h3><p id="dailyDua">اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.</p><div class="notice" id="ramadanDate"></div></div>
+<p class="notice">تنبيه: المواقيت محسوبة آليًا حسب طريقة الحساب المختارة، وقد تختلف دقائق عن التوقيت الرسمي المحلي. بداية رمضان ونهايته حسب الرؤية الشرعية.</p>
+</section>
+<section id="calendar" class="section"><h2 class="section-title">🌙 إمساكية رمضان</h2><p class="sub">جدول مواقيت الشهر للمدينة التي اخترتها في الرئيسية</p><div class="table-wrap"><table><thead><tr><th>اليوم</th><th>التاريخ</th><th>الإمساك</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب / الإفطار</th><th>العشاء</th></tr></thead><tbody id="calendarBody"><tr><td colspan="9" class="loading">حمّل المواقيت من الصفحة الرئيسية أولًا</td></tr></tbody></table></div><p class="notice">موعد التراويح يُقدّر عادةً بعد صلاة العشاء، ويُرجى مراجعة المسجد القريب لمعرفة موعد الجماعة.</p></section>
+<section id="quran" class="section"><h2 class="section-title">📖 القرآن الكريم</h2><p class="sub">القرآن الكريم كاملًا — اختر السورة للاستماع وقراءة الآيات</p><div class="quran-layout"><div><input id="surahSearch" placeholder="ابحث عن سورة…" style="width:100%;margin-bottom:8px" oninput="filterSurahs()"><div class="surah-list" id="surahList"><div class="loading">جارٍ تحميل فهرس السور…</div></div></div><div class="card quran-content"><h3 id="surahTitle">اختر سورة من القائمة</h3><audio id="audio" controls style="width:100%;margin:12px 0"></audio><div id="ayahs"><p class="loading">سيظهر نص السورة هنا.</p></div></div></div><p class="notice">يحتاج عرض المصحف والصوت إلى اتصال بالإنترنت.</p></section>
+<section id="tasbeeh" class="section"><h2 class="section-title">📿 السبحة الإلكترونية</h2><p class="sub">اضغط على الدائرة للتسبيح — العداد يصل إلى 10,000</p><div class="card counter-wrap"><div class="counter" onclick="countTasbeeh()" role="button" aria-label="اضغط للتسبيح"><div><strong id="count">0</strong><small>اضغط للتسبيح</small></div></div><div class="toolbar"><button class="btn" onclick="countTasbeeh()">سبّح</button><button class="btn secondary" onclick="resetTasbeeh()">إعادة التصفير</button></div><p id="tasbeehMessage" class="notice">سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر</p></div></section>
+<section id="duas" class="section"><h2 class="section-title">🤲 مكتبة الأدعية</h2><p class="sub">أدعية متنوعة للصيام والقيام والقبول والرزق والمغفرة</p><div class="dua-list" id="duaList"></div></section>
+<section id="last10" class="section"><h2 class="section-title">✨ العشر الأواخر من رمضان</h2><p class="sub">أيام الاجتهاد والقيام وتحري ليلة القدر</p><div class="last-grid" id="nightList"></div><div class="dua-box"><h3>دعاء ليلة القدر</h3><p>اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.</p></div><div class="dua-box"><h3>أعمال تُستحب في العشر الأواخر</h3><p>المحافظة على الصلوات، وقيام الليل، والإكثار من الدعاء والذكر وقراءة القرآن، والصدقة، وتحري ليلة القدر في الليالي الوترية.</p></div></section>
+</main>
+<footer>Omar <span>/ 01215269762</span></footer>
+<script>
+const duasDaily=[
+"اللهم أعنّا على صيام رمضان وقيامه، وتقبّل منا صالح الأعمال.",
+"اللهم اغفر لنا ذنوبنا، واستر عيوبنا، ويسّر أمورنا.",
+"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
+"اللهم ارزقنا قلوبًا خاشعة وألسنةً ذاكرة وأعمالًا متقبلة.",
+"اللهم إنك عفو كريم تحب العفو فاعفُ عنا.",
+"اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا وجلاء أحزاننا.",
+"اللهم ارزقنا الإخلاص في القول والعمل، وتقبّل منا يا أرحم الراحمين.",
+"اللهم أصلح لنا ديننا ودنيانا، وبارك لنا في أهلنا وأحبابنا.",
+"ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة.",
+"اللهم اجعلنا من عتقائك من النار، ومن المقبولين الفائزين."
+];
+const duaItems=[
+["دعاء الصيام","اللهم إني أسألك برحمتك التي وسعت كل شيء أن تغفر لي وترحمني، وأن تعينني على الصيام والقيام، وتتقبل مني صالح الأعمال."],
+["دعاء الإفطار","ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله."],
+["دعاء المغفرة","ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين."],
+["دعاء الرزق","اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك."],
+["دعاء الوالدين","رب اغفر لي ولوالديّ وارحمهما كما ربياني صغيرًا."],
+["دعاء تفريج الكرب","لا إله إلا أنت سبحانك إني كنت من الظالمين."],
+["دعاء الهداية","اللهم اهدني وسددني، اللهم إني أسألك الهدى والتقى والعفاف والغنى."],
+["دعاء القبول","ربنا تقبل منا إنك أنت السميع العليم وتب علينا إنك أنت التواب الرحيم."],
+["دعاء راحة القلب","اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل."],
+["دعاء حسن الخاتمة","اللهم أحسن عاقبتنا في الأمور كلها، وأجرنا من خزي الدنيا وعذاب الآخرة."]
+];
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelector('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('dailyDua').textContent=duasDaily[(new Date().getDate()-1)%duasDaily.length];
+document.getElementById('duaList').innerHTML=duaItems.map(d=>`<article class="card dua-card"><h3>${d[0]}</h3><p>${d[1]}</p></article>`).join('');
+document.getElementById('nightList').innerHTML=Array.from({length:10},(_,i)=>`<article class="night"><h3>🌙 الليلة ${i+1} من العشر الأواخر</h3><p>${i%2===0?'ليلة وترية محتملة؛ اجتهد في القيام والدعاء.':'ليلة من ليالي العشر؛ أكثر من الذكر وقراءة القرآن.'}</p></article>`).join('');
+let count=Number(localStorage.getItem('ramadanTasbeeh')||0);
+function updateCount(){document.getElementById('count').textContent=count.toLocaleString('en-US');localStorage.setItem('ramadanTasbeeh',count)}
+function countTasbeeh(){if(count<10000){count++;updateCount();if(count===10000)document.getElementById('tasbeehMessage').textContent='أتممت 10,000 تسبيحة، تقبّل الله منك.'}}
+function resetTasbeeh(){count=0;updateCount();document.getElementById('tasbeehMessage').textContent='تم تصفير العداد. ابدأ من جديد.'}updateCount();
+let ramadanRows=[];
+const rawTime=t=>(t||'--:--').split(' ')[0];
+function cleanTime(t){const v=rawTime(t);if(v==='--:--')return v;const [hh,mm]=v.split(':').map(Number);const suffix=hh>=12?'م':'ص';const h=hh%12||12;return `${h}:${String(mm).padStart(2,'0')} ${suffix}`;}
+async function loadCalendar(){
+ const city=document.getElementById('city').value.trim(),country=document.getElementById('country').value.trim(),status=document.getElementById('loadStatus');
+ localStorage.setItem('ramadanGovernorate',city);
+ if(!city||!country){status.textContent='اكتب المدينة والدولة أولًا.';return}
+ status.textContent='جارٍ تحميل الإمساكية…';
+ try{
+  const months=[2,3],all=[];
+  for(const m of months){const url=`https://api.aladhan.com/v1/calendarByCity/2027/${m}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`;const r=await fetch(url);if(!r.ok)throw Error('تعذر الاتصال');const j=await r.json();if(j.code!==200)throw Error('لم يتم العثور على المدينة');all.push(...j.data)}
+  ramadanRows=all.filter(x=>x.date.hijri.month.number===9);
+  if(!ramadanRows.length)throw Error('لم يتم العثور على أيام رمضان ضمن التقويم المتوقع. جرّب لاحقًا أو تحقق من اسم المدينة.');
+  renderCalendar();const today=ramadanRows[0];setTimings(today);
+  status.textContent=`تم تحميل ${ramadanRows.length} يومًا من رمضان 1448 هـ لمدينة ${city}، ${country}.`;
+ }catch(e){status.textContent='لم نتمكن من تحميل المواقيت: '+e.message+' — تحقق من الاتصال واسم المدينة.'}
+}
+function setTimings(day){
+ const t=day.timings;['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].forEach((k,i)=>document.getElementById(['fajr','sunrise','dhuhr','asr','maghrib','isha'][i]).textContent=cleanTime(t[k]));
+ document.getElementById('imsak').textContent=cleanTime(t.Imsak||t.Fajr);
+ const parts=rawTime(t.Isha).split(':').map(Number);let mins=parts[0]*60+parts[1]+30;const th=Math.floor(mins/60)%24,tm=mins%60;document.getElementById('taraweeh').textContent=cleanTime(`${String(th).padStart(2,'0')}:${String(tm).padStart(2,'0')}`)+' (تقديري)';
+ document.getElementById('ramadanDate').textContent=`${day.date.hijri.day} رمضان 1448 هـ • ${day.date.gregorian.date}`;
+}
+function renderCalendar(){document.getElementById('calendarBody').innerHTML=ramadanRows.map((d,i)=>`<tr><td>${i+1}</td><td>${d.date.gregorian.date}</td><td>${cleanTime(d.timings.Imsak||d.timings.Fajr)}</td><td>${cleanTime(d.timings.Fajr)}</td><td>${cleanTime(d.timings.Sunrise)}</td><td>${cleanTime(d.timings.Dhuhr)}</td><td>${cleanTime(d.timings.Asr)}</td><td><b style="color:#ffe49b">${cleanTime(d.timings.Maghrib)}</b></td><td>${cleanTime(d.timings.Isha)}</td></tr>`).join('')}
+let allSurahs=[];
+async function loadQuran(){try{const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();allSurahs=j.data;renderSurahs();if(allSurahs.length)loadSurah(1)}catch(e){document.getElementById('surahList').innerHTML='<p class="loading">تعذر تحميل فهرس السور. تحقق من الإنترنت.</p>'}}
+function renderSurahs(){document.getElementById('surahList').innerHTML=allSurahs.map(s=>`<button data-id="${s.number}" onclick="loadSurah(${s.number})">${s.number}. ${s.name}</button>`).join('')}
+function filterSurahs(){const q=document.getElementById('surahSearch').value.trim();document.querySelectorAll('#surahList button').forEach(b=>b.style.display=b.textContent.includes(q)?'block':'none')}
+async function loadSurah(n){const box=document.getElementById('ayahs');box.innerHTML='<p class="loading">جارٍ تحميل السورة…</p>';document.querySelectorAll('#surahList button').forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===n));try{const [textRes,audioRes]=await Promise.all([fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`),fetch(`https://api.alquran.cloud/v1/surah/${n}/ar.alafasy`)]);const tx=await textRes.json(),au=await audioRes.json();const s=tx.data;document.getElementById('surahTitle').textContent=`سورة ${s.name} — ${s.numberOfAyahs} آية`;document.getElementById('audio').src=au.data.ayahs[0].audio;box.innerHTML=s.ayahs.map(a=>`<div class="ayah">${a.text} <small>۞ ${a.numberInSurah}</small></div>`).join('')}catch(e){box.innerHTML='<p class="loading">تعذر تحميل السورة. حاول مرة أخرى.</p>'}}
+
+// Ramadan countdown: estimated first day of Ramadan 1448 AH (8 February 2027).
+const ramadanStart = new Date(2027, 1, 8, 0, 0, 0).getTime();
+const cityChoice=document.getElementById('cityChoice');
+const savedCity=localStorage.getItem('ramadanGovernorate')||'Cairo';
+cityChoice.value=savedCity;document.getElementById('city').value=savedCity;
+cityChoice.addEventListener('change',()=>{document.getElementById('city').value=cityChoice.value;localStorage.setItem('ramadanGovernorate',cityChoice.value)});
+function updateRamadanCountdown(){const now=Date.now(),left=ramadanStart-now;if(left<=0){document.getElementById('ramadanLock').style.display='none';document.body.style.overflow='';document.getElementById('city').value=cityChoice.value;loadCalendar();return;}
+ const days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),minutes=Math.floor(left%3600000/60000),seconds=Math.floor(left%60000/1000);
+ document.getElementById('cdDays').textContent=String(days).padStart(2,'0');document.getElementById('cdHours').textContent=String(hours).padStart(2,'0');document.getElementById('cdMinutes').textContent=String(minutes).padStart(2,'0');document.getElementById('cdSeconds').textContent=String(seconds).padStart(2,'0');
+}
+updateRamadanCountdown();setInterval(updateRamadanCountdown,1000);
+// Keep the app content locked until the countdown reaches zero.
+if(Date.now()<ramadanStart){document.body.style.overflow='hidden';document.getElementById('ramadanLock').style.display='grid';}
+loadCalendar();loadQuran();
+</script>
+</body></html>
